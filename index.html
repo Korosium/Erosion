@@ -12,6 +12,8 @@
     <script defer src="js/src/cipher/aes/min.js"></script>
     <script defer src="js/src/cipher/chacha20-poly1305/min.js"></script>
     <script defer src="js/src/cipher/xchacha20-poly1305/min.js"></script>
+    <script defer src="js/src/hash/md5/min.js"></script>
+    <script defer src="js/src/hash/sha1/min.js"></script>
     <script defer src="js/src/hash/sha256/min.js"></script>
     <script defer src="js/src/hash/sha3-256/min.js"></script>
     <script defer src="js/src/convert/base32/min.js"></script>
@@ -39,9 +41,9 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2 text-start">
-                                <button type="button" id="plaintext-text-encrypt-button" class="btn btn-outline-light">Encrypt</button>
-                                <button type="button" id="plaintext-text-copy-button" class="btn btn-outline-light">Copy</button>
-                                <button type="button" id="plaintext-text-delete-button" class="btn btn-outline-danger">Delete</button>
+                                <button type="button" id="plaintext-text-encrypt-button" class="mb-2 btn btn-outline-light">Encrypt</button>
+                                <button type="button" id="plaintext-text-copy-button" class="mb-2 btn btn-outline-light">Copy</button>
+                                <button type="button" id="plaintext-text-delete-button" class="mb-2 btn btn-outline-danger">Delete</button>
                             </div>
                         </div>
                     </div>
@@ -58,9 +60,9 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2 text-start">
-                                <button type="button" id="ciphertext-text-decrypt-button" class="btn btn-outline-light">Decrypt</button>
-                                <button type="button" id="ciphertext-text-copy-button" class="btn btn-outline-light">Copy</button>
-                                <button type="button" id="ciphertext-text-delete-button" class="btn btn-outline-danger">Delete</button>
+                                <button type="button" id="ciphertext-text-decrypt-button" class="mb-2 btn btn-outline-light">Decrypt</button>
+                                <button type="button" id="ciphertext-text-copy-button" class="mb-2 btn btn-outline-light">Copy</button>
+                                <button type="button" id="ciphertext-text-delete-button" class="mb-2 btn btn-outline-danger">Delete</button>
                             </div>
                         </div>
                     </div>
@@ -70,16 +72,16 @@
                 <div class="col">
                     <div class="mb-2 form-floating">
                         <input type="password" name="key-text-input" id="key-text-input" class="form-control" spellcheck="false">
-                        <label for="key-text-input" class="form-label">Key</label>
+                        <label for="key-text-input" id="key-text-label" class="form-label">Key</label>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col mb-3 text-start">
-                    <button type="button" id="key-text-show-button" class="btn btn-outline-light">Show</button>
-                    <button type="button" id="key-text-copy-button" class="btn btn-outline-light">Copy</button>
-                    <button type="button" id="key-text-generate-button" class="btn btn-outline-info">Generate</button>
-                    <button type="button" id="key-text-delete-button" class="btn btn-outline-danger">Delete</button>
+                    <button type="button" id="key-text-show-button" class="mb-2 btn btn-outline-light">Show</button>
+                    <button type="button" id="key-text-copy-button" class="mb-2 btn btn-outline-light">Copy</button>
+                    <button type="button" id="key-text-generate-button" class="mb-2 btn btn-outline-info">Generate</button>
+                    <button type="button" id="key-text-delete-button" class="mb-2 btn btn-outline-danger">Delete</button>
                 </div>
             </div>
         </div>
@@ -102,8 +104,8 @@
                     </div>
                     <div class="row">
                         <div class="col mb-2 text-start">
-                            <button type="button" id="plaintext-file-encrypt-button" class="btn btn-outline-light">Encrypt</button>
-                            <button type="button" id="plaintext-file-delete-button" class="btn btn-outline-danger">Delete</button>
+                            <button type="button" id="plaintext-file-encrypt-button" class="mb-2 btn btn-outline-light">Encrypt</button>
+                            <button type="button" id="plaintext-file-delete-button" class="mb-2 btn btn-outline-danger">Delete</button>
                             <span id="plaintext-file-results"></span>
                         </div>
                     </div>
@@ -119,8 +121,8 @@
                     </div>
                     <div class="row">
                         <div class="mb-2 text-start">
-                            <button type="button" id="ciphertext-file-decrypt-button" class="btn btn-outline-light">Decrypt</button>
-                            <button type="button" id="ciphertext-file-delete-button" class="btn btn-outline-danger">Delete</button>
+                            <button type="button" id="ciphertext-file-decrypt-button" class="mb-2 btn btn-outline-light">Decrypt</button>
+                            <button type="button" id="ciphertext-file-delete-button" class="mb-2 btn btn-outline-danger">Delete</button>
                             <span id="ciphertext-file-results"></span>
                         </div>
                     </div>
@@ -130,16 +132,16 @@
                 <div class="col">
                     <div class="mb-2 form-floating">
                         <input type="password" name="key-file-input" id="key-file-input" class="form-control" spellcheck="false">
-                        <label for="key-file-input" class="form-label">Key</label>
+                        <label for="key-file-input" id="key-file-label" class="form-label">Key</label>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col mb-3 text-start">
-                    <button type="button" id="key-file-show-button" class="btn btn-outline-light">Show</button>
-                    <button type="button" id="key-file-copy-button" class="btn btn-outline-light">Copy</button>
-                    <button type="button" id="key-file-generate-button" class="btn btn-outline-info">Generate</button>
-                    <button type="button" id="key-file-delete-button" class="btn btn-outline-danger">Delete</button>
+                    <button type="button" id="key-file-show-button" class="mb-2 btn btn-outline-light">Show</button>
+                    <button type="button" id="key-file-copy-button" class="mb-2 btn btn-outline-light">Copy</button>
+                    <button type="button" id="key-file-generate-button" class="mb-2 btn btn-outline-info">Generate</button>
+                    <button type="button" id="key-file-delete-button" class="mb-2 btn btn-outline-danger">Delete</button>
                 </div>
             </div>
         </div>
@@ -151,22 +153,28 @@
         <div>
             <h2 class="text-start">Settings</h2>
             <div class="row">
-                <div class="col-lg-4">
+                <div class="col-lg-3">
                     <div class="mb-3 form-floating">
                         <select id="settings-cipher-select" class="form-select" name="settings-cipher-select"></select>
                         <label class="form-label" for="settings-cipher-select">Cipher</label>
                     </div>
                 </div>
-                <div class="col-lg-4">
+                <div class="col-lg-3">
                     <div class="mb-3 form-floating">
                         <select id="settings-hash-select" class="form-select" name="settings-hash-select"></select>
                         <label class="form-label" for="settings-hash-select">Hash</label>
                     </div>
                 </div>
-                <div class="col-lg-4">
+                <div class="col-lg-3">
                     <div class="mb-3 form-floating">
                         <select id="settings-encoding-select" class="form-select" name="settings-encoding-select"></select>
                         <label class="form-label" for="settings-encoding-select">Encoding</label>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="mb-3 form-floating">
+                        <select id="settings-filename-select" class="form-select" name="settings-filename-select"></select>
+                        <label class="form-label" for="settings-filename-select">Filename</label>
                     </div>
                 </div>
             </div>
